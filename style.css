@@ -1,0 +1,599 @@
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #16002e,
+        #35005c,
+        #071b55
+    );
+
+    color: white;
+}
+
+
+/* SCREENS */
+
+.screen {
+    position: absolute;
+    inset: 0;
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 20px;
+
+    z-index: 4;
+}
+
+.screen.active {
+    display: flex;
+    animation: screenIn 1s ease;
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* CONTENT BOXES */
+
+.welcome-box,
+.birthday-box,
+.photo-box,
+.final-box {
+
+    width: min(90%, 650px);
+    padding: 35px 25px;
+
+    border: 2px solid rgba(255,255,255,0.35);
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.09);
+
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 0 35px rgba(255,0,200,0.25);
+}
+
+h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+
+/* MULTICOLOUR TEXT */
+
+.multicolor-text {
+
+    background: linear-gradient(
+        90deg,
+        #ff0080,
+        #ff8c00,
+        #ffff00,
+        #00ff99,
+        #00c8ff,
+        #b400ff
+    );
+
+    background-size: 300% auto;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: rainbowText 4s linear infinite;
+}
+
+@keyframes rainbowText {
+
+    to {
+        background-position: 300% center;
+    }
+}
+
+
+/* RAINBOW HEADINGS */
+
+.rainbow-text {
+
+    background: linear-gradient(
+        90deg,
+        #ff3d8b,
+        #ffcf33,
+        #42ffb3,
+        #39c5ff,
+        #c77dff
+    );
+
+    background-size: 300%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+
+    animation: rainbow 5s linear infinite;
+}
+
+@keyframes rainbow {
+
+    from {
+        background-position: 0%;
+    }
+
+    to {
+        background-position: 300%;
+    }
+}
+
+
+/* BUTTONS */
+
+button {
+
+    border: none;
+
+    padding: 14px 28px;
+
+    border-radius: 30px;
+
+    color: white;
+
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: linear-gradient(
+        45deg,
+        #ff008c,
+        #8a2be2,
+        #007bff
+    );
+
+    box-shadow: 0 0 18px rgba(255,0,200,0.5);
+
+    transition: 0.3s;
+}
+
+button:hover {
+
+    transform: scale(1.08);
+
+    box-shadow: 0 0 28px #ff00de;
+}
+
+
+/* BALLOONS */
+
+.balloons {
+
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+.balloon {
+
+    position: absolute;
+
+    bottom: -160px;
+
+    width: 48px;
+    height: 62px;
+
+    border-radius: 50% 50% 46% 46%;
+
+    background:
+        radial-gradient(
+            ellipse at 27% 22%,
+            white 0%,
+            rgba(255,255,255,0.5) 9%,
+            transparent 23%
+        ),
+        linear-gradient(
+            115deg,
+            rgba(0,0,0,0.4),
+            transparent 40%,
+            rgba(255,255,255,0.5),
+            transparent 75%
+        ),
+        var(--balloon-color);
+
+    border: 1px solid rgba(255,255,255,0.5);
+
+    box-shadow:
+        inset -8px -10px 15px rgba(0,0,0,0.3),
+        0 0 12px var(--balloon-color),
+        0 0 25px var(--balloon-color);
+
+    animation: realisticFloat linear infinite;
+
+    will-change: transform;
+}
+
+
+/* BALLOON KNOT */
+
+.balloon::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    background: var(--balloon-color);
+
+    bottom: -4px;
+    left: 50%;
+
+    transform: translateX(-50%) rotate(45deg);
+
+    border-radius: 0 0 3px 0;
+}
+
+
+/* BALLOON STRING */
+
+.balloon::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 1px;
+    height: 85px;
+
+    left: 50%;
+    top: 66px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.65),
+        rgba(255,255,255,0.1)
+    );
+}
+
+
+/* BALLOON MOVEMENT */
+
+@keyframes realisticFloat {
+
+    0% {
+        transform: translate(0,0) rotate(-5deg);
+    }
+
+    25% {
+        transform: translate(15px,-30vh) rotate(4deg);
+    }
+
+    50% {
+        transform: translate(-12px,-60vh) rotate(-3deg);
+    }
+
+    75% {
+        transform: translate(12px,-90vh) rotate(5deg);
+    }
+
+    100% {
+        transform: translate(-5px,-125vh) rotate(-4deg);
+    }
+}
+
+
+/* CAKE */
+
+.cake {
+
+    position: relative;
+
+    width: 190px;
+    height: 180px;
+
+    margin: 20px auto 30px;
+
+    animation: cakeBounce 2s infinite ease-in-out;
+}
+
+@keyframes cakeBounce {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.cake-bottom,
+.cake-middle,
+.cake-top {
+
+    position: absolute;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 12px 12px 8px 8px;
+}
+
+.cake-bottom {
+
+    bottom: 15px;
+
+    width: 190px;
+    height: 55px;
+
+    background: linear-gradient(#ff77b7,#e60073);
+}
+
+.cake-middle {
+
+    bottom: 65px;
+
+    width: 155px;
+    height: 45px;
+
+    background: linear-gradient(#f08d04,#ef007c);
+}
+
+.cake-top {
+
+    bottom: 105px;
+
+    width: 120px;
+    height: 35px;
+
+    background: linear-gradient(#0be5cf,#00a8cc);
+}
+
+.plate {
+
+    position: absolute;
+
+    bottom: 5px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 210px;
+    height: 13px;
+
+    background: #eee;
+
+    border-radius: 50%;
+}
+
+
+/* CANDLE */
+
+.candle {
+
+    position: absolute;
+
+    bottom: 140px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 10px;
+    height: 35px;
+
+    background: repeating-linear-gradient(
+        45deg,
+        white,
+        white 5px,
+        #ff4b91 5px,
+        #ff4b91 10px
+    );
+
+    z-index: 2;
+}
+
+
+/* FLAME */
+
+.flame {
+
+    position: absolute;
+
+    width: 15px;
+    height: 22px;
+
+    top: -22px;
+    left: -2px;
+
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(45deg);
+
+    background: #ffdf00;
+
+    box-shadow:
+        0 0 10px #ff8c00,
+        0 0 20px #ffae00;
+
+    animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+
+    from {
+        transform: rotate(40deg) scale(1);
+    }
+
+    to {
+        transform: rotate(50deg) scale(1.15);
+    }
+}
+
+
+/* PHOTO FRAME */
+
+.photo-frame {
+
+    position: relative;
+
+    width: min(270px,75vw);
+    height: 320px;
+
+    margin: 20px auto;
+    padding: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #ff4b91,
+        #ffcf33,
+        #42ffb3,
+        #39c5ff
+    );
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 15px #ff00de,
+        0 0 30px #ff00de,
+        0 0 45px #39c5ff;
+
+    animation: photoFloat 3s infinite ease-in-out;
+}
+
+.photo-frame img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 13px;
+
+    display: block;
+}
+
+
+/* TEXT OVER PHOTO */
+
+.photo-frame h2 {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 90%;
+
+    text-align: center;
+
+    font-size: 28px;
+
+    z-index: 2;
+
+    text-shadow: 0 0 10px black;
+}
+
+
+/* PHOTO FLOATING */
+
+@keyframes photoFloat {
+
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
+
+
+/* FINAL MESSAGE */
+
+.final-message {
+
+    max-width: 500px;
+
+    margin: 0 auto 25px;
+}
+
+
+/* FIREWORKS */
+
+#fireworks {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 3;
+}
+
+
+/* SMALL SCREEN SUPPORT */
+
+@media (max-width: 500px) {
+
+    .welcome-box,
+    .birthday-box,
+    .photo-box,
+    .final-box {
+        padding: 25px 15px;
+    }
+
+    .photo-frame {
+        height: 280px;
+    }
+
+    .photo-frame h2 {
+        font-size: 23px;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+}
